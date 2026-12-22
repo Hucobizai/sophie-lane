@@ -55,3 +55,25 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
+
+
+(() => {
+  const dialog = document.getElementById('photoDialog');
+  const full = document.getElementById('photoFull');
+  const title = document.getElementById('photoDialogTitle');
+  let trigger = null;
+  document.querySelectorAll('.photo-open').forEach(button => {
+    button.addEventListener('click', () => {
+      const img = button.querySelector('img');
+      trigger = button;
+      full.src = img.src;
+      full.alt = img.alt;
+      title.textContent = button.dataset.title;
+      dialog.showModal();
+      dialog.querySelector('.photo-close').focus();
+    });
+  });
+  dialog.querySelector('.photo-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { if (trigger) trigger.focus(); });
+})();
