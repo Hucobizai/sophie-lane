@@ -24,6 +24,14 @@
   });
 
   enter.addEventListener('click', () => {
+    // Attribute only an unambiguous Instagram source; default to website/organic.
+    const sources = new URLSearchParams(window.location.search).getAll('src');
+    const destination = sources.length === 1 && sources[0] === 'instagram'
+      ? 'https://www.fanvue.com/sophielaneai/fv-2'
+      : 'https://www.fanvue.com/sophielaneai/fv-1';
+    document.querySelectorAll('a[data-fanvue-cta]').forEach(link => {
+      link.href = destination;
+    });
     screen.classList.add('hidden');
     document.body.classList.remove('locked');
     background.forEach(element => { element.inert = false; });
